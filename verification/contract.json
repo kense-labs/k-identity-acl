@@ -1,0 +1,8 @@
+{
+  "scope": "对象访问控制列表（ACL）：位掩码权限（READ/WRITE/ADMIN）、显式 DENY 优先于 ALLOW 与默认拒绝。",
+  "domain": "主体匹配、位掩码请求组合、ALLOW 与显式 DENY 冲突及未知主体默认拒绝。",
+  "mutant": [
+    "(deny_mask & want_mask) != 0",
+    "(deny_mask & want_mask) == 0"
+  ]
+}
