@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_acl_core;
 import std;
 
 fn parse_mask(s: const u8[:]) -> i64 {

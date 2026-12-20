@@ -1,6 +1,6 @@
 namespace identity_acl;
 import std;
-import .internal.core;
+import .internal.identity_acl_core;
 
 struct AclDecision {
     ok:             bool = false,
@@ -20,7 +20,7 @@ fn acl_diagnostic(rc: i64) -> const u8[:] {
 
 // ACL lines: "A:principal:RW" (allow) or "D:principal:W" (deny)
 fn check_grant(acl_doc: const u8[:], principal: const u8[:], want_perms: const u8[:]) -> AclDecision {
-    let want_mask = core::parse_mask(want_perms);
+    let want_mask = identity_acl_core::parse_mask(want_perms);
     if principal.len == 0 || want_mask <= 0 {
         return AclDecision { ok: false, rc: 1, allowed: false, .. };
     }
@@ -40,7 +40,7 @@ fn check_grant(acl_doc: const u8[:], principal: const u8[:], want_perms: const u
                     return AclDecision { ok: false, rc: 2, allowed: false, .. };
                 }
                 let p = line[2..c2];
-                let m = core::parse_mask(line[c2 + 1..]);
+                let m = identity_acl_core::parse_mask(line[c2 + 1..]);
                 if m < 0 {
                     return AclDecision { ok: false, rc: 2, allowed: false, .. };
                 }
