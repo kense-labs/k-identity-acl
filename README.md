@@ -1,6 +1,6 @@
 # k-identity-acl
 
-K0496 · 对象访问规则 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0496 · 对象访问规则 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 对象访问控制列表（ACL）：位掩码权限（READ/WRITE/ADMIN）、显式 DENY 优先于 ALLOW 与默认拒绝。
 
@@ -11,7 +11,7 @@ K0496 · 对象访问规则 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_acl;`：
 
 ```sh
-k add kense-labs/k-identity-acl --version "^0.1.0"
+k add kense-labs/k-identity-acl --version "^0.1.1"
 k lock
 k audit
 ```
