@@ -20,5 +20,20 @@ fn main() {
     // 03: bob gets wildcard read
     let r3 = identity_acl::check_grant(acl, "bob", "R");
     assert(r3.ok && r3.allowed);
+    // diagnostic coverage
+    assert(identity_acl::acl_diagnostic(0) == "ok");
+    assert(identity_acl::acl_diagnostic(1) == "invalid_principal_or_mask");
+    assert(identity_acl::acl_diagnostic(2) == "malformed_acl_entry");
+    assert(identity_acl::acl_diagnostic(3) == "explicit_deny_matched");
+    assert(identity_acl::acl_diagnostic(4) == "missing_required_grant");
+    assert(identity_acl::acl_diagnostic(99) == "unknown_acl_error");
+    assert(identity_acl::acl_diagnostic(-1) == "unknown_acl_error");
+    // edge coverage
+    let e4 = identity_acl::check_grant("X:a:R", "alice", "R");
+    assert(!e4.ok && e4.rc == 2 && identity_acl::acl_diagnostic(e4.rc) == "malformed_acl_entry");
+    let e5 = identity_acl::check_grant("A:alice", "alice", "R");
+    assert(!e5.ok && e5.rc == 2);
+    let e6 = identity_acl::check_grant("A:alice:Z", "alice", "R");
+    assert(!e6.ok && e6.rc == 2);
     print("E2E OK");
 }
