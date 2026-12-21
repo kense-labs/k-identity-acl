@@ -1,7 +1,7 @@
 namespace identity_acl_core;
 import std;
 
-fn parse_mask(s: const u8[:]) -> i64 {
+inline fn parse_mask(s: const u8[:]) -> i64 {
     if s.len == 0 { return -1; }
     var m: i64 = 0;
     for i in s.len {

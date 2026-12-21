@@ -9,7 +9,7 @@ struct AclDecision {
     effective_mask: i64  = 0,
 }
 
-fn acl_diagnostic(rc: i64) -> const u8[:] {
+inline fn acl_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_principal_or_mask"; }
     if rc == 2 { return "malformed_acl_entry"; }
@@ -19,7 +19,7 @@ fn acl_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // ACL lines: "A:principal:RW" (allow) or "D:principal:W" (deny)
-fn check_grant(acl_doc: const u8[:], principal: const u8[:], want_perms: const u8[:]) -> AclDecision {
+inline fn check_grant(acl_doc: const u8[:], principal: const u8[:], want_perms: const u8[:]) -> AclDecision {
     let want_mask = identity_acl_core::parse_mask(want_perms);
     if principal.len == 0 || want_mask <= 0 {
         return AclDecision { ok: false, rc: 1, allowed: false, .. };
